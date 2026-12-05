@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#10091d">
+
+    <title>Para la Guada ♡</title>
+
+    <link rel="stylesheet" href="gugu.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- FONDO -->
+    <div class="sky" id="sky">
+        <div class="stars-background" id="backgroundStars"></div>
+        <div class="aurora"></div>
+        <div class="moon">☾</div>
+    </div>
+
+    <!-- PARTÍCULAS -->
+    <div id="particles"></div>
+
+    <main class="container">
+
+        <!-- INICIO -->
+        <section id="introScreen" class="screen active">
+
+            <p class="eyebrow">UN PEQUEÑO UNIVERSO</p>
+
+            <h1>Para mi persona favorita</h1>
+
+            <h2 class="guada-title">La Guada <span>♡</span></h2>
+
+            <p class="intro-text">
+                Hay cosas que a veces no sé decirte,
+                así que decidí escribirlas...
+            </p>
+
+            <div class="heart-container">
+
+                <button id="heartButton" class="pixel-heart stage-1"
+                    aria-label="Comenzar la experiencia">
+                    ♥
+                </button>
+
+            </div>
+
+            <p class="hint">Tocá el corazón para comenzar ♡</p>
+
+        </section>
+
+
+        <!-- EXPERIENCIA DE MENSAJES -->
+        <section id="storyScreen" class="screen hidden">
+
+            <div class="story-header">
+
+                <p class="eyebrow">NUESTRO PEQUEÑO UNIVERSO</p>
+
+                <div class="progress-info">
+                    <span id="progressText">RECUERDO 1 / 8</span>
+                    <span id="progressPercent">12%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="progressFill"></div>
+                </div>
+
+            </div>
+
+
+            <!-- CORAZÓN EVOLUTIVO -->
+            <div class="evolution-container">
+
+                <div id="evolutionHeart" class="pixel-heart stage-1">
+                    ♥
+                </div>
+
+                <p id="heartStageText">Todo comienza con algo pequeño...</p>
+
+            </div>
+
+
+            <!-- MENSAJE -->
+            <article class="message-card">
+
+                <div class="message-decoration">✦ ♡ ✦</div>
+
+                <p id="messageNumber" class="message-number">
+                    MENSAJE 01
+                </p>
+
+                <p id="messageText" class="message-text"></p>
+
+                <p id="typingHint" class="typing-hint">
+                    Tocá el texto para revelar todo...
+                </p>
+
+                <button id="nextButton" class="main-button" disabled>
+                    Esperando...
+                </button>
+
+            </article>
+
+
+            <!-- CONSTELACIÓN -->
+            <section class="constellation-section">
+
+                <p class="eyebrow">NUESTRO UNIVERSO</p>
+
+                <div class="constellation" id="constellation">
+
+                    <svg viewBox="0 0 300 155" class="constellation-lines">
+                        <polyline id="constellationLine"
+                            points="25,90 65,30 105,110 145,45 185,100 225,35 270,80 285,15"
+                            fill="none"
+                            stroke="#a87ce4"
+                            stroke-width="1.5"
+                            stroke-dasharray="4 5"/>
+                    </svg>
+
+                    <div class="constellation-star star-1">✦</div>
+                    <div class="constellation-star star-2">✦</div>
+                    <div class="constellation-star star-3">✦</div>
+                    <div class="constellation-star star-4">✦</div>
+                    <div class="constellation-star star-5">✦</div>
+                    <div class="constellation-star star-6">✦</div>
+                    <div class="constellation-star star-7">✦</div>
+                    <div class="constellation-star star-8">✦</div>
+
+                </div>
+
+                <p id="starCounter">0 de 8 estrellas descubiertas</p>
+
+            </section>
+
+        </section>
+
+
+        <!-- GALAXIA FINAL -->
+        <section id="universeScreen" class="screen hidden">
+
+            <p class="eyebrow">LO QUE CONSTRUIMOS</p>
+
+            <h2 class="universe-title">
+                Nuestro pequeño universo
+            </h2>
+
+            <p class="universe-intro">
+                Ocho recuerdos, ocho estrellas y una historia
+                que todavía tiene mucho por delante.
+            </p>
+
+            <div class="final-galaxy" id="finalGalaxy">
+
+                <div class="galaxy-ring ring-one"></div>
+                <div class="galaxy-ring ring-two"></div>
+                <div class="galaxy-core">♡</div>
+
+                <div class="galaxy-stars">
+                    <span>✦</span>
+                    <span>✧</span>
+                    <span>✦</span>
+                    <span>✧</span>
+                    <span>✦</span>
+                    <span>✧</span>
+                    <span>✦</span>
+                    <span>✧</span>
+                    <span>✦</span>
+                    <span>✧</span>
+                </div>
+
+            </div>
+
+            <p class="hint">
+                Tocá el universo para descubrir algo más...
+            </p>
+
+            <button id="revealButton" class="main-button">
+                Descubrir nuestro universo ♡
+            </button>
+
+            <article id="finalMessage" class="final-message hidden">
+
+                <div class="final-decoration">✦ ✧ ♡ ✧ ✦</div>
+
+                <h2>Para vos, Guada</h2>
+
+                <p>
+                    No sé cuántas aventuras nos esperan,
+                    cuántos lugares vamos a conocer ni
+                    cuántas veces vamos a terminar
+                    riéndonos de cualquier estupidez.
+                </p>
+
+                <p>
+                    Pero espero que cuando miremos hacia
+                    atrás, tengamos miles de recuerdos
+                    que nos hagan sonreír.
+                </p>
+
+                <p>
+                    Gracias por formar parte de mi universo,
+                    por dejarme ser yo y por compartir
+                    conmigo algo que no quiero perder.
+                </p>
+
+                <p class="final-signature">
+                    Te quiero muchísimo, Guada.
+                    <br>
+                    No te olvides nunca. ♡
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- REPRODUCTOR -->
+        <div class="music-player">
+
+            <div class="music-details">
+                <span class="music-note">♫</span>
+
+                <div>
+                    <p>New Home</p>
+                    <small>Austin Farwell</small>
+                </div>
+            </div>
+
+            <button id="musicButton" aria-label="Pausar música">
+                ▶
+            </button>
+
+        </div>
+
+
+        <footer>
+            Hecho con cariño para vos ♡
+            <p>Vos y yo, siempre.</p>
+        </footer>
+
+    </main>
+
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="gugu.mp3.mpeg" type="audio/mpeg">
+    </audio>
+
+    <script src="gugub.js"></script>
+
+</body>
+</html>

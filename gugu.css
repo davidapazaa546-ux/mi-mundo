@@ -1,0 +1,759 @@
+/* =========================
+   CONFIGURACION GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --purple: #b78af0;
+    --light-purple: #e2c9ff;
+    --dark-purple: #171025;
+    --text: #f0e5ff;
+}
+
+body {
+    min-height: 100vh;
+    background: #0d0818;
+    color: var(--text);
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* =========================
+   CIELO Y FONDO
+========================= */
+
+.sky {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background: linear-gradient(
+        180deg,
+        #10091e,
+        #201039,
+        #130d27
+    );
+    transition: background 2s ease;
+    overflow: hidden;
+}
+
+.sky.mood-2 {
+    background: linear-gradient(
+        180deg,
+        #170d32,
+        #34204f,
+        #16102e
+    );
+}
+
+.sky.mood-3 {
+    background: linear-gradient(
+        180deg,
+        #160b32,
+        #493065,
+        #21133c
+    );
+}
+
+.sky.mood-4 {
+    background: linear-gradient(
+        180deg,
+        #100b29,
+        #33245e,
+        #100e31
+    );
+}
+
+.stars-background {
+    position: absolute;
+    inset: -100px;
+    background-image:
+        radial-gradient(#fff 1px, transparent 1px),
+        radial-gradient(#c8a5ff 1.5px, transparent 1.5px),
+        radial-gradient(#9b70d5 1px, transparent 1px);
+    background-size: 65px 65px, 110px 110px, 145px 145px;
+    background-position: 0 0, 35px 40px, 80px 20px;
+    opacity: 0.55;
+    animation: skyMove 35s linear infinite;
+}
+
+@keyframes skyMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(100px); }
+}
+
+/* LUNA */
+
+.moon {
+    position: absolute;
+    top: 8%;
+    right: 12%;
+    color: #e6d4ff;
+    font-size: 48px;
+    text-shadow: 0 0 25px #bb8aff;
+    animation: moonFloat 5s ease-in-out infinite;
+}
+
+@keyframes moonFloat {
+    50% { transform: translateY(-10px); }
+}
+
+/* AURORA */
+
+.aurora {
+    position: absolute;
+    top: 20%;
+    left: -20%;
+    width: 140%;
+    height: 220px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(155, 90, 218, 0.13),
+        rgba(93, 176, 153, 0.15),
+        rgba(160, 103, 231, 0.17),
+        transparent
+    );
+    filter: blur(45px);
+    opacity: 0;
+    transform: rotate(-8deg);
+    transition: opacity 3s ease;
+    animation: auroraMove 9s ease-in-out infinite alternate;
+}
+
+.sky.mood-4 .aurora {
+    opacity: 1;
+}
+
+@keyframes auroraMove {
+    from { transform: translateX(-5%) rotate(-8deg); }
+    to { transform: translateX(8%) rotate(8deg); }
+}
+
+/* =========================
+   PARTICULAS
+========================= */
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    color: #d8b6ff;
+    font-size: 15px;
+    pointer-events: none;
+    animation: particleFly 1.5s ease-out forwards;
+}
+
+@keyframes particleFly {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-100px) scale(0);
+    }
+}
+
+/* =========================
+   CONTENEDOR
+========================= */
+
+.container {
+    width: 100%;
+    max-width: 680px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 55px 22px 30px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.screen {
+    animation: screenEnter 0.8s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes screenEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   TITULOS
+========================= */
+
+.eyebrow {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    line-height: 2;
+    letter-spacing: 1px;
+    color: #bb94ed;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 15px;
+    line-height: 2;
+    color: #e1c9ff;
+    text-shadow: 0 0 15px #9b69d5;
+}
+
+.guada-title {
+    font-size: 32px;
+    margin-top: 15px;
+    color: #f0ddff;
+}
+
+.guada-title span {
+    color: #c39aff;
+}
+
+.intro-text {
+    max-width: 340px;
+    margin: 25px auto;
+    line-height: 1.9;
+    color: #cbb9df;
+}
+
+.hint {
+    font-size: 12px;
+    color: #bca2da;
+    margin-top: 18px;
+}
+
+/* =========================
+   CORAZON PIXELADO
+========================= */
+
+.heart-container {
+    margin: 45px 0 20px;
+}
+
+.pixel-heart {
+    border: none;
+    background: transparent;
+    color: #bd8aff;
+    font-size: 100px;
+    line-height: 1;
+    font-family: Arial, sans-serif;
+    text-shadow:
+        0 0 8px #d4b0ff,
+        0 0 20px #a46be5,
+        0 0 40px #8249c9;
+    image-rendering: pixelated;
+    animation: heartBeat 1.5s infinite;
+    transition: all 0.7s ease;
+}
+
+button.pixel-heart {
+    cursor: pointer;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.09); }
+}
+
+.pixel-heart.stage-2 {
+    color: #cb9aff;
+    text-shadow: 0 0 30px #b77cff;
+    transform: scale(1.08);
+}
+
+.pixel-heart.stage-3 {
+    color: #dfbaff;
+    text-shadow: 0 0 40px #c18cff;
+    transform: scale(1.16);
+}
+
+.pixel-heart.stage-4 {
+    color: #f1dcff;
+    text-shadow:
+        0 0 15px white,
+        0 0 35px #d49cff,
+        0 0 65px #a45de7;
+    transform: scale(1.25);
+}
+
+.heart-container button:hover {
+    filter: brightness(1.3);
+}
+
+.evolution-container {
+    margin: 28px 0;
+}
+
+.evolution-container .pixel-heart {
+    display: inline-block;
+    font-size: 48px;
+}
+
+#heartStageText {
+    color: #bca0dd;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+/* =========================
+   BOTONES
+========================= */
+
+.main-button {
+    padding: 14px 22px;
+    margin-top: 25px;
+    border: 1px solid #c19aee;
+    border-radius: 8px;
+    background: #68449a;
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(165, 110, 225, 0.2);
+    transition: 0.3s;
+}
+
+.main-button:hover:not(:disabled) {
+    background: #9362c9;
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px #9964d2;
+}
+
+.main-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =========================
+   PROGRESO
+========================= */
+
+.story-header {
+    margin-bottom: 20px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: #d2b3f6;
+    margin: 20px 0 10px;
+}
+
+.progress-bar {
+    height: 6px;
+    background: #332044;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressFill {
+    width: 12.5%;
+    height: 100%;
+    background: linear-gradient(90deg, #9d69d5, #e2c2ff);
+    transition: width 0.7s ease;
+    box-shadow: 0 0 12px #bd8aff;
+}
+
+/* =========================
+   MENSAJES
+========================= */
+
+.message-card {
+    background: rgba(35, 21, 57, 0.88);
+    border: 1px solid #8e62bb;
+    border-radius: 12px;
+    padding: 30px 22px;
+    box-shadow: 0 0 25px rgba(146, 91, 204, 0.18);
+    animation: screenEnter 0.6s ease;
+}
+
+.message-decoration {
+    color: #c69af1;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.message-number {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    color: #bd91eb;
+    margin-bottom: 25px;
+}
+
+.message-text {
+    font-size: 16px;
+    line-height: 2;
+    color: #f0e5ff;
+    min-height: 130px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.message-text::after {
+    content: "▋";
+    color: #c69af1;
+    animation: blink 0.8s infinite;
+}
+
+.message-text.done::after {
+    content: "";
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.typing-hint {
+    margin-top: 15px;
+    font-size: 10px;
+    color: #a98bc8;
+}
+
+.message-text strong {
+    color: #e0baff;
+}
+
+.main-button:focus-visible,
+.pixel-heart:focus-visible,
+#musicButton:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+/* =========================
+   CONSTELACION
+========================= */
+
+.constellation-section {
+    margin-top: 45px;
+    padding: 20px 0;
+}
+
+.constellation {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    height: 160px;
+    margin: auto;
+}
+
+.constellation-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+#constellationLine {
+    stroke-dasharray: 500;
+    stroke-dashoffset: 500;
+    transition: stroke-dashoffset 1s ease;
+}
+
+.constellation-star {
+    position: absolute;
+    color: #65517d;
+    font-size: 20px;
+    transform: translate(-50%, -50%);
+    transition: all 0.5s ease;
+}
+
+.constellation-star.unlocked {
+    color: #f1d7ff;
+    text-shadow: 0 0 10px #d4a4ff, 0 0 25px #a56ce1;
+    animation: starPop 0.6s ease;
+}
+
+@keyframes starPop {
+    0% { transform: translate(-50%, -50%) scale(0); }
+    70% { transform: translate(-50%, -50%) scale(1.5); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.star-1 { left: 8.3%; top: 58%; }
+.star-2 { left: 21.7%; top: 19%; }
+.star-3 { left: 35%; top: 71%; }
+.star-4 { left: 48.3%; top: 29%; }
+.star-5 { left: 61.7%; top: 65%; }
+.star-6 { left: 75%; top: 23%; }
+.star-7 { left: 90%; top: 52%; }
+.star-8 { left: 95%; top: 10%; }
+
+#starCounter {
+    color: #b69bda;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* =========================
+   GALAXIA FINAL
+========================= */
+
+.universe-title {
+    font-family: 'Press Start 2P', monospace;
+    color: #e2c9ff;
+    font-size: 14px;
+    line-height: 2.1;
+    margin-bottom: 20px;
+}
+
+.universe-intro {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #c6b2df;
+}
+
+.final-galaxy {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    margin: 40px auto 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.5s;
+}
+
+.final-galaxy:hover {
+    transform: scale(1.05);
+}
+
+.galaxy-core {
+    width: 70px;
+    height: 70px;
+    background: radial-gradient(circle, #f3dfff, #aa70e7, #61398d);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 36px;
+    box-shadow:
+        0 0 20px #d4a3ff,
+        0 0 60px #985dd6,
+        0 0 100px #7841b9;
+    z-index: 2;
+    animation: coreGlow 2s ease-in-out infinite;
+}
+
+@keyframes coreGlow {
+    50% { box-shadow: 0 0 40px #edcaff, 0 0 90px #a56be0; }
+}
+
+.galaxy-ring {
+    position: absolute;
+    width: 190px;
+    height: 85px;
+    border: 2px solid rgba(205, 161, 255, 0.65);
+    border-radius: 50%;
+    transform: rotate(-30deg);
+}
+
+.ring-two {
+    width: 230px;
+    height: 110px;
+    transform: rotate(45deg);
+    border-color: rgba(151, 116, 230, 0.55);
+}
+
+.galaxy-stars span {
+    position: absolute;
+    color: #e5cbff;
+    text-shadow: 0 0 12px #d4aaff;
+    animation: galaxyTwinkle 2s infinite alternate;
+}
+
+.galaxy-stars span:nth-child(1) { top: 5%; left: 45%; }
+.galaxy-stars span:nth-child(2) { top: 20%; left: 12%; }
+.galaxy-stars span:nth-child(3) { top: 45%; left: 5%; }
+.galaxy-stars span:nth-child(4) { top: 80%; left: 20%; }
+.galaxy-stars span:nth-child(5) { top: 90%; left: 55%; }
+.galaxy-stars span:nth-child(6) { top: 72%; left: 85%; }
+.galaxy-stars span:nth-child(7) { top: 35%; left: 90%; }
+.galaxy-stars span:nth-child(8) { top: 5%; left: 75%; }
+.galaxy-stars span:nth-child(9) { top: 55%; left: 55%; }
+.galaxy-stars span:nth-child(10) { top: 25%; left: 65%; }
+
+@keyframes galaxyTwinkle {
+    from { opacity: 0.3; transform: scale(0.7); }
+    to { opacity: 1; transform: scale(1.4); }
+}
+
+/* MENSAJE FINAL */
+
+.final-message {
+    padding: 30px 22px;
+    margin-top: 30px;
+    background: rgba(40, 23, 65, 0.93);
+    border: 1px solid #bd8ce8;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(188, 132, 242, 0.25);
+    animation: screenEnter 1s ease;
+}
+
+.final-decoration {
+    font-size: 24px;
+    color: #d8b4ff;
+    margin-bottom: 20px;
+}
+
+.final-message h2 {
+    font-size: 23px;
+    color: #e4caff;
+    margin-bottom: 25px;
+}
+
+.final-message p {
+    font-size: 15px;
+    line-height: 2;
+    color: #eadcff;
+    margin-bottom: 20px;
+}
+
+.final-message .final-signature {
+    color: #d4adff;
+    font-weight: 700;
+    font-size: 17px;
+    margin-top: 25px;
+}
+
+/* =========================
+   REPRODUCTOR
+========================= */
+
+.music-player {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 18px;
+    margin-top: 40px;
+    background: rgba(36, 22, 56, 0.85);
+    border: 1px solid #7956a1;
+    border-radius: 12px;
+}
+
+.music-details {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+}
+
+.music-note {
+    font-size: 30px;
+    color: #d0a5ff;
+}
+
+.music-details p {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.music-details small {
+    color: #b29acb;
+    font-size: 11px;
+}
+
+#musicButton {
+    width: 43px;
+    height: 43px;
+    border: none;
+    border-radius: 50%;
+    color: white;
+    background: #895dbb;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* =========================
+   PIE DE PAGINA
+========================= */
+
+footer {
+    margin-top: 40px;
+    color: #a991c8;
+    font-size: 11px;
+    line-height: 2;
+}
+
+footer p {
+    color: #d0a8f3;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 480px) {
+
+    .container {
+        padding: 40px 17px 25px;
+    }
+
+    h1 {
+        font-size: 11px;
+    }
+
+    .guada-title {
+        font-size: 27px;
+    }
+
+    .message-card {
+        padding: 25px 17px;
+    }
+
+    .message-text {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .universe-title {
+        font-size: 11px;
+    }
+
+    .final-galaxy {
+        transform: scale(0.9);
+        margin-top: 25px;
+        margin-bottom: 20px;
+    }
+
+    .final-galaxy:hover {
+        transform: scale(0.95);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
